@@ -50,3 +50,6 @@ itest: container
 
 bench: container
 	go test -v -bench=. --tags=itests -count 5 -run=^\# ./itests
+
+ko:
+	ko build -L -B ./cmd/mqtt-bridge
