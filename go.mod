@@ -5,7 +5,7 @@ go 1.27.3
 require (
 	github.com/eclipse/paho.golang v0.24.0
 	github.com/hashicorp/golang-lru/v2 v2.0.7
-	github.com/lestrrat-go/jwx/v4 v4.7.0
+	github.com/lestrrat-go/jwx/v4 v4.7.1
 	github.com/nats-io/nats.go v1.56.0
 	github.com/pelletier/go-toml/v2 v2.4.3
 	github.com/santhosh-tekuri/jsonschema/v6 v6.0.3
