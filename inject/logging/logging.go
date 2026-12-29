@@ -33,6 +33,14 @@ func (l logger) Debug(fmtStr string, vals ...any) {
 }
 
 func (l logger) Info(fmtStr string, vals ...any) {
+	// An explicit slog attribute starts a structured record. Ordinary
+	// arguments still use the printf convention of LoggerIF.
+	if len(vals) > 0 {
+		if _, ok := vals[0].(slog.Attr); ok {
+			l.logger.Info(fmtStr, vals...)
+			return
+		}
+	}
 	l.logger.Info(format(fmtStr, vals))
 }
 
