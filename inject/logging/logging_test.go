@@ -1,6 +1,9 @@
 package logging
 
 import (
+	"bytes"
+	"encoding/json"
+	"log/slog"
 	"testing"
 )
 
@@ -103,5 +106,28 @@ func TestLoggingFormat(t *testing.T) {
 				t.Fatalf("got %s, expected %s", got, tt.expected)
 			}
 		})
+	}
+}
+
+func TestInfoStructuredAndFormatted(t *testing.T) {
+	var buf bytes.Buffer
+	l := logger{logger: slog.New(slog.NewJSONHandler(&buf, nil))}
+	const keyID = "edge%01.example"
+	const msg = "Key not found in cache, contacting nodeman"
+	l.Info(msg, slog.String("key_id", keyID))
+	l.Info("Subscribed to %d topics", 2)
+
+	dec := json.NewDecoder(&buf)
+	for _, want := range []struct{ msg, keyID string }{{msg, keyID}, {"Subscribed to 2 topics", ""}} {
+		var entry struct {
+			Msg   string
+			KeyID string `json:"key_id"`
+		}
+		if err := dec.Decode(&entry); err != nil {
+			t.Fatal(err)
+		}
+		if entry.Msg != want.msg || entry.KeyID != want.keyID {
+			t.Errorf("got %+v, want %+v", entry, want)
+		}
 	}
 }
